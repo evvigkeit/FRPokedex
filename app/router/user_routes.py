@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Request, HTTPException, status, Depends
+from fastapi import APIRouter, Request, Depends
 from fastapi.responses import RedirectResponse
 
 from app.core.templates import templates
@@ -9,7 +9,7 @@ from app.models.user import User
 from app.utils.security_util import delete_cookie, get_user_by_session_id
 
 
-user = APIRouter()
+user = APIRouter(tags=["user_routes"])
 
 
 @user.get("/profile/{username}")

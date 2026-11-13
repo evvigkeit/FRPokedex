@@ -2,7 +2,7 @@ import os
 
 from app.db.db_crud.user_tables import check_user_exist
 from app.models.user import User
-from app.models.pydantic_models import ApiResponse
+from app.models.responses import ApiResponse
 from app.utils.errors import RegError
 from app.utils.security_util import verify_password
 

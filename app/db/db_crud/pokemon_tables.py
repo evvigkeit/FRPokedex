@@ -1,15 +1,21 @@
 import math
+import psycopg2
 from datetime import datetime
 
 from app.db.connection import get_db_cursor
 from app.models.pokemon import Pokemon
+from app.models.responses import DBResponse
 
 
-def get_pokemons(pokemon_name: str) -> list:
+def get_pokemons(pokemon_name: str) -> DBResponse:
     with get_db_cursor() as cursor:
-        cursor.execute("SELECT pokemon_name, file_name FROM pokemon_basic_info WHERE pokemon_name ILIKE %s;", ('%' + pokemon_name + '%',))
-        pokemons = cursor.fetchall()
-        return pokemons
+        try:
+            cursor.execute("SELECT pokemon_name, file_name FROM pokemon_basic_info WHERE pokemon_name ILIKE %s;", ('%' + pokemon_name + '%',))
+            pokemons = cursor.fetchall()
+            return DBResponse(data=pokemons)
+        except psycopg2.Error as err:
+            print(f"The error occured in DB: {err}")
+            return DBResponse(success=False, error=str(err), data=[])
 
 
 def get_pokemon_by_type(pokemon_types: list) -> list:

@@ -70,8 +70,4 @@ class RegForm(BaseModel):
         if self.password != self.ch_password:
             raise PydanticCustomError("password_mismatch", RegError.PASSWORD_MISMATCH)
         return self
-    
-
-class ApiResponse(BaseModel):
-    success : bool = True
-    error: str | None = None
+  

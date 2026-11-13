@@ -3,7 +3,8 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import JSONResponse
 
-from app.models.pydantic_models import RegForm, ApiResponse
+from app.models.pydantic_models import RegForm
+from app.models.responses import ApiResponse
 from app.router import auth_routes, user_routes, pokemon_routes
 
 

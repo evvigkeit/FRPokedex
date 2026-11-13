@@ -19,10 +19,10 @@ def add_session_data(session_data: Session):
         print('Session data has been added successfuly!')
     
     
-def check_session_by_username(session_id: str, username: str) -> bool:
+def check_session_by_username(username: str) -> bool:
     with get_db_cursor() as cursor:
         cursor.execute("""SELECT * FROM session_data 
-                    WHERE session_id = %s AND user_id = (SELECT user_id FROM user_data WHERE user_name = %s)""", (session_id, username))
+                    WHERE user_id = (SELECT user_id FROM user_data WHERE user_name = %s)""", (username,))
         
         session_data = cursor.fetchone()
         if session_data:
@@ -37,6 +37,7 @@ def check_session_by_username(session_id: str, username: str) -> bool:
 def delete_session_from_db(session_id: str):
     with get_db_cursor(commit=True) as cursor:
         cursor.execute("""DELETE FROM session_data WHERE session_id = %s""", (session_id, ))
+        
         print('Session data has been deleted successfuly!')
     
 
@@ -48,7 +49,7 @@ def get_user_by_session_id_from_db(session_id: str) -> User:
         user_from_db = cursor.fetchone()
         
         if user_from_db:
-            session_valid = check_session_by_username(session_id, user_from_db[0])
+            session_valid = check_session_by_username(user_from_db[0])
             if session_valid:
                 return User(username=user_from_db[0], email=user_from_db[1], phone=user_from_db[2], created=user_from_db[3], id=user_from_db[4])
         return None

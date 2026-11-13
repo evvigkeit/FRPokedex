@@ -8,6 +8,9 @@
     <main class="main">
         <h1>Pokemons</h1>
 
+        <div id=error_popup>An error occurred... Please try to reload the page.
+</div>
+
         <div id=search_bar>
             <form>
                 <label for="select_list" style="color: #000070">Search by type: </label>
@@ -26,7 +29,7 @@
             </form>
         </div>
 
-        <div id=container>
+        <div id=container data-success="{{ success | tojson}}">
             {% for pokemon, pic in pokemons %}
                 <div class=pokemon_card>
                     <a href="../pokemons/{{pokemon}}"><img class=pokemon_pic src="/static/pics/{{pic}}"></a>
@@ -37,4 +40,7 @@
     </main>
 {% endblock content %}
 
-{% block scripts %}<script src="/static/js/pokemons_utils.js"></script>{% endblock scripts %}
+{% block scripts %}
+    <script src="/static/js/pokemons_utils.js"></script>
+    <script src="/static/js/db_error.js"></script>
+{% endblock scripts %}

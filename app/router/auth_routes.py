@@ -10,12 +10,13 @@ from app.db.db_crud.user_tables import create_user
 from app.core.templates import templates
 from app.core.oauth2scheme import COOKIE_SESSION_ID_KEY
 from app.models.user import User
-from app.models.pydantic_models import RegForm, ApiResponse
+from app.models.pydantic_models import RegForm
+from app.models.responses import ApiResponse
 from app.utils import auth_util, security_util
 from app.utils.security_util import check_session
 
 
-auth = APIRouter()
+auth = APIRouter(tags=["auth_routes"])
 
 
 @auth.post("/session")

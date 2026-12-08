@@ -1,5 +1,6 @@
 from abc import ABC
 from pydantic import BaseModel
+from typing import Any
 
 
 class Responses(ABC, BaseModel):
@@ -12,4 +13,4 @@ class ApiResponse(Responses):
 
 
 class DBResponse(Responses):
-    data: list | None = None
+    data: Any 

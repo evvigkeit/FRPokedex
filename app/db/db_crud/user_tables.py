@@ -1,8 +1,10 @@
 from app.db.connection import get_db_cursor
 from app.models.user import User
 from app.utils.security_util import get_password_hash
+from app.utils.error_util import HandleErrors
 
 
+@HandleErrors.psycopg2_err
 def check_user_exist(user: User):
     with get_db_cursor() as cursor:
         cursor.execute("""SELECT user_name, user_email, user_phone, user_created, user_password, user_id 
@@ -14,6 +16,7 @@ def check_user_exist(user: User):
         return None
 
 
+@HandleErrors.psycopg2_err
 def create_user(new_user: User):
     with get_db_cursor(commit=True) as cursor:
         hashed_password = get_password_hash(new_user.password)

@@ -33,6 +33,7 @@ def get_db_cursor(commit=False):
         
         except Exception:
             conn.rollback()
+            raise
             
         finally:
             cursor.close()

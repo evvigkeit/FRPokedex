@@ -14,6 +14,7 @@ from app.models.pydantic_models import RegForm
 from app.models.responses import ApiResponse
 from app.utils import auth_util, security_util
 from app.utils.security_util import check_session
+from app.utils.error_util import HandleErrors
 
 
 auth = APIRouter(tags=["auth_routes"])

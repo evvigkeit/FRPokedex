@@ -1,5 +1,7 @@
-from fastapi import APIRouter, Request, Depends
+from fastapi import APIRouter, Request, Depends, Query
 from fastapi.responses import RedirectResponse
+
+from typing import Annotated
 
 from app.core.templates import templates
 from app.core.oauth2scheme import COOKIE_SESSION_ID_KEY
@@ -13,10 +15,15 @@ user = APIRouter(tags=["user_routes"])
 
 
 @user.get("/profile/{username}")
-def profile_get(request: Request, user: User = Depends(get_user_by_session_id)):
+def profile_get(request: Request, user: User = Depends(get_user_by_session_id), error: Annotated[str | None, Query()] = None):
     if user:
         pokedex = get_from_pokedex(user.id)
-        return templates.TemplateResponse("profile.html", {"request": request, "user": user, "pokedex": pokedex})
+        
+        if error:
+            error_cookie = request.cookies.get("error")
+            error = (error == error_cookie)
+        
+        return templates.TemplateResponse("profile.html", {"request": request, "user": user, "pokedex": pokedex, "db_error": error})
     return RedirectResponse("/authorization")
 
 

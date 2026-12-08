@@ -16,6 +16,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+
+    <script src="/static/js/main.js"></script>
 </head>
 <body>
     <header>
@@ -30,10 +32,25 @@
         </nav>
     </header>
 
-    {% block content %} 
-    {% endblock content %}
+    <main class="main">
+        <div id="error_popup">An error occurred... Please try to reload the page.</div>
 
-    {% block scripts %} 
-    {% endblock scripts %}
+        {% block content %} 
+        {% endblock content %}
+    </main>
+
+<script>
+    {%if db_error %}
+        const error_popup = document.getElementById('error_popup')
+        requestAnimationFrame(() => {   // a browser API that schedules a callback function to run right before the next screen repaint. It synchronizes visual updates with the display's refresh rate (such as 60Hz, 120Hz, or 144Hz) for smoother animations and better battery efficiency
+            error_popup.classList.add('show');
+        });
+        setTimeout(() => error_popup.classList.remove('show'), 3000)
+    {% endif %} 
+</script>
+
+{% block scripts %}
+{% endblock scripts %}
+
 </body>
 </html>

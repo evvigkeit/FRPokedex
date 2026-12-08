@@ -4,7 +4,7 @@ from pydantic_core import PydanticCustomError
 
 from fastapi.exceptions import RequestValidationError
 
-from app.utils.errors import RegError
+from app.utils.error_util import RegError
     
     
 class RegForm(BaseModel):

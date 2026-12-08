@@ -14,7 +14,7 @@ async function submitForm(event) {
     const container = document.querySelector("#container");   // finds the first element of the document with "container" selector
     container.innerHTML = "";
 
-    if (data.pokemons.length == 0) {
+    if (!data.pokemons || data.pokemons.length == 0) {
         container.innerHTML += `
         <p style="text-align: center; font-weight: 700; font-size: 28px; color: #007060; ">
             Nothing was found :( <br> 

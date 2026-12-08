@@ -7,63 +7,75 @@
 {% endblock styles %}
 
 {% block content %}
-    <main class="main">
-        <a style="text-decoration: none; display: inline;" href="../pokemons"><p id=return>← <span style="font: 15pt sans-serif; font-weight: 300;">Back to Pokemons</span></p></a>
-        <h1>{{pokemon_info.name}}</h1>
+    <div id="error_popup">An error occurred... Please try to reload the page.</div>  
 
-        <div id=container>
-            <div id=pokemon_card><img id=pokemon_pic src="/static/pics/{{pokemon_info.pic}}"></div>
+    <a style="text-decoration: none; display: inline;" href="../pokemons"><p id=return>← <span style="font: 15pt sans-serif; font-weight: 300;">Back to Pokemons</span></p></a>
+    <h1>{{pokemon_info.name}}</h1>
 
-            <div id=description_and_info>
+    <div id=container>
+        <div id=pokemon_card><img id=pokemon_pic src="/static/pics/{{pokemon_info.pic}}"></div>
 
-                {% if caught_at %}
-                    <form action="/pokedex/delete" method="post" id=delete_from_pokedex_form>
-                        <input type="hidden" name="pokemon_id" value="{{ pokemon_info.id }}">
-                        <p id=caught_at>In your Pokedex since {{ caught_at }} !</p>
+        <div id=description_and_info>
+
+            {% if caught_at %}
+                <form action="/pokedex/delete" method="post" id=delete_from_pokedex_form>
+                    <input type="hidden" name="pokemon_id" value="{{ pokemon_info.id }}">
+                    <p id=caught_at>In your Pokedex since {{ caught_at }} !</p>
                         <button id=delete_from_pokedex type="submit"><img id=trash_can src="/static/pics/trash_can.png"></button>
-                    </form>
-                {% else %}
-                    <form action="/pokedex/add" method="post">
-                        <input type="hidden" name="pokemon_id" value="{{ pokemon_info.id }}">
-                        <button id=add_to_pokedex type="submit">Add to the Pokedex!</button>
-                    </form>
-                {% endif %}
+                </form>
+            {% else %}
+                <form action="/pokedex/add" method="post">
+                    <input type="hidden" name="pokemon_id" value="{{ pokemon_info.id }}">
+                    <button id=add_to_pokedex type="submit">Add to the Pokedex!</button>
+                </form>
+            {% endif %}
 
-                <p id=description style="font:30px;">{{pokemon_info.description}}</p>
+            <p id=description style="font:30px;">{{pokemon_info.description}}</p>
 
-                <div id=types_and_info>
+            <div id=types_and_info>
 
-                    <div id=strengths_and_weeknesses>
-                        <p id=type>Type:</p>
-                        <div id=activities>
-                            {% for type in pokemon_info.types %}
-                                <div id=type_box style="background-color: {{pokemon_info.property_color(type)}}">
-                                    <p id=type_info>{{type}}</p>
-                                </div>
-                            {% endfor %}
-                        </div>
-
-                        <p id=type>Weeknesses:</p>
-                        <div id=activities>
-                            {% for type, mult in pokemon_info.weaknesses.items() %}
-                                <div id=type_box style="background-color: {{pokemon_info.property_color(type)}}">
-                                    <p id=type_info>{{type}} x{{mult}}</p>
-                                </div>
-                            {% endfor %}
-                        </div>
-
+                <div id=strengths_and_weeknesses>
+                    <p id=type>Type:</p>
+                    <div id=activities>
+                        {% for type in pokemon_info.types %}
+                            <div id=type_box style="background-color: {{pokemon_info.property_color(type)}}">
+                                 <p id=type_info>{{type}}</p>
+                            </div>
+                        {% endfor %}
                     </div>
-                        
-                    <div id=info>
-                        <p id=p_info>Height:<br><b>{{pokemon_info.height}}</b></p>
-                        <p id=p_info>Weight:<br><b>{{pokemon_info.weight}}</b></p>
-                        <p id=p_info>Category:<br><b>{{pokemon_info.category}}</b></p>
-                        <p id=p_info>Gender:<br><b>{{pokemon_info.gender}}</b></p>
+
+                    <p id=type>Weeknesses:</p>
+                    <div id=activities>
+                        {% for type, mult in pokemon_info.weaknesses.items() %}
+                            <div id=type_box style="background-color: {{pokemon_info.property_color(type)}}">
+                                <p id=type_info>{{type}} x{{mult}}</p>
+                            </div>
+                        {% endfor %}
                     </div>
 
                 </div>
+                        
+                <div id=info>
+                    <p id=p_info>Height:<br><b>{{pokemon_info.height}}</b></p>
+                    <p id=p_info>Weight:<br><b>{{pokemon_info.weight}}</b></p>
+                    <p id=p_info>Category:<br><b>{{pokemon_info.category}}</b></p>
+                    <p id=p_info>Gender:<br><b>{{pokemon_info.gender}}</b></p>
+                </div>
 
             </div>
+
         </div>
-    </main>
+    </div>
 {% endblock content %}
+
+{% block scripts %}
+<script>
+    {%if db_error %}
+        const error_popup = document.getElementById('error_popup')
+        requestAnimationFrame(() => {   // a browser API that schedules a callback function to run right before the next screen repaint. It synchronizes visual updates with the display's refresh rate (such as 60Hz, 120Hz, or 144Hz) for smoother animations and better battery efficiency
+            error_popup.classList.add('show');
+        });
+        setTimeout(() => error_popup.classList.remove('show'), 3000)
+    {% endif %} 
+</script>
+{% endblock scripts %}

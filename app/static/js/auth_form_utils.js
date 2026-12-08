@@ -44,6 +44,13 @@ async function submitForm(event) {
         console.log(obj)
         window.location.href = `/profile/${obj.username}`;
     } 
+    else if (response.status === 500) {  // compares without status check
+        const error_popup = document.getElementById('error_popup')
+        requestAnimationFrame(() => {   // a browser API that schedules a callback function to run right before the next screen repaint. It synchronizes visual updates with the display's refresh rate (such as 60Hz, 120Hz, or 144Hz) for smoother animations and better battery efficiency
+            error_popup.classList.add('show');
+        });
+        setTimeout(() => error_popup.classList.remove('show'), 3000)
+    }
     else {
         // change a content of the element with id = error_message
         let errorElement = document.getElementById("error_message");

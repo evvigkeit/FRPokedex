@@ -18,8 +18,18 @@
     <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
 </head>
 <body>
-    {% block content %} 
-    {% endblock content %}
+    <main class="main">
+        <div id="error_popup">An error occurred... Please try to reload the page.</div>
+
+        {% block content %} 
+        {% endblock content %}
+
+    </main>
+
     <script src="/static/js/auth_form_utils.js"></script>
+    
+    {% block scripts %}
+    {% endblock scripts %}
+    
 </body>
 </html>

@@ -1,8 +1,10 @@
 from app.db.connection import get_db_cursor
 from app.models.user import Session, User
 from app.utils.db_util import check_session_valid
+from app.utils.error_util import HandleErrors
 
 
+@HandleErrors.psycopg2_err
 def add_session_data(session_data: Session):
     with get_db_cursor(commit=True) as cursor:
         cursor.execute("""
@@ -19,6 +21,7 @@ def add_session_data(session_data: Session):
         print('Session data has been added successfuly!')
     
     
+@HandleErrors.psycopg2_err
 def check_session_by_username(username: str) -> bool:
     with get_db_cursor() as cursor:
         cursor.execute("""SELECT * FROM session_data 
@@ -34,6 +37,7 @@ def check_session_by_username(username: str) -> bool:
         return False
     
     
+@HandleErrors.psycopg2_err
 def delete_session_from_db(session_id: str):
     with get_db_cursor(commit=True) as cursor:
         cursor.execute("""DELETE FROM session_data WHERE session_id = %s""", (session_id, ))
@@ -41,6 +45,7 @@ def delete_session_from_db(session_id: str):
         print('Session data has been deleted successfuly!')
     
 
+@HandleErrors.psycopg2_err
 def get_user_by_session_id_from_db(session_id: str) -> User:
     with get_db_cursor(commit=True) as cursor:
         cursor.execute("""SELECT user_name, user_email, user_phone, user_created, user_data.user_id FROM user_data

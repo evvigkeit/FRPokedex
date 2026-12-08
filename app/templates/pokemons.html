@@ -5,42 +5,38 @@
 {% block styles %}<link rel="stylesheet" href="/static/css/pokemon page style.css">{% endblock styles %}
 
 {% block content %}
-    <main class="main">
-        <h1>Pokemons</h1>
+    <h1>Pokemons</h1>
 
-        <div id=error_popup>An error occurred... Please try to reload the page.
-</div>
+    <div id=error_popup>An error occurred... Please try to reload the page.</div>
 
-        <div id=search_bar>
-            <form>
-                <label for="select_list" style="color: #000070">Search by type: </label>
-                <select class="search_utils" id="select_list" name="pokemon_types" multiple size="1">
-                    {% for type in ["Normal", "Fighting", "Poison", "Ground", "Flying", "Bug", "Rock", "Ghost", "Steel", "Fire", "Water", "Grass", "Ice", "Electric", "Psychic", "Dragon", "Dark"] %}
-                        <option value={{type}}>{{type}}</option>
-                    {% endfor %}
-                </select>
+    <div id=search_bar>
+        <form>
+            <label for="select_list" style="color: #000070">Search by type: </label>
+            <select class="search_utils" id="select_list" name="pokemon_types" multiple size="1">
+                {% for type in ["Normal", "Fighting", "Poison", "Ground", "Flying", "Bug", "Rock", "Ghost", "Steel", "Fire", "Water", "Grass", "Ice", "Electric", "Psychic", "Dragon", "Dark"] %}
+                    <option value={{type}}>{{type}}</option>
+                {% endfor %}
+            </select>
                 
-                <input class=search_btn type="submit" value="🔍">
-            </form>
+            <input class=search_btn type="submit" value="🔍">
+        </form>
 
-            <form id=search_form>
-                <input class="search_utils" id=search_field type="text" placeholder="Pokemon" name="pokemon_name">
-                <input class=search_btn type="submit" value="🔍">
-            </form>
-        </div>
+        <form id=search_form>
+            <input class="search_utils" id=search_field type="text" placeholder="Pokemon" name="pokemon_name">
+            <input class=search_btn type="submit" value="🔍">
+        </form>
+    </div>
 
-        <div id=container data-success="{{ success | tojson}}">
-            {% for pokemon, pic in pokemons %}
-                <div class=pokemon_card>
-                    <a href="../pokemons/{{pokemon}}"><img class=pokemon_pic src="/static/pics/{{pic}}"></a>
-                    <p class=pokemon_name>{{pokemon}}</p>
-                </div>
-            {% endfor %}
-        </div>
-    </main>
+    <div id=container>
+        {% for pokemon, pic in pokemons %}
+            <div class=pokemon_card>
+                <a href="../pokemons/{{pokemon}}"><img class=pokemon_pic src="/static/pics/{{pic}}"></a>
+                <p class=pokemon_name>{{pokemon}}</p>
+            </div>
+        {% endfor %}
+    </div>
 {% endblock content %}
 
 {% block scripts %}
     <script src="/static/js/pokemons_utils.js"></script>
-    <script src="/static/js/db_error.js"></script>
 {% endblock scripts %}
